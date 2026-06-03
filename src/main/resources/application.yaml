@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: demo
+  datasource:
+      url: jdbc:sqlserver://localhost:1433;databaseName=test;encrypt=true;trustServerCertificate=true
+      username: sqlserver
+      password: anime021
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
