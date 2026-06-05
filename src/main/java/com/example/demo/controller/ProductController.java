@@ -32,8 +32,20 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<ProductResponse>> getAllProducts() {
-
         return ResponseEntity.ok(productService.findAll());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateProducts(@PathVariable long id,
+            @Valid @RequestBody CreateProductRequest request) {
+        productService.updateUser(id, request);
+        return ResponseEntity.ok("Product with id " + id + " updated successfully");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable long id){
+        productService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

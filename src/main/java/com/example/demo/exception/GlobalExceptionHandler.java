@@ -18,4 +18,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleProductNotFound(ProductNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
+
+    @ExceptionHandler(ProductUpdateException.class)
+    public ResponseEntity<String> handleProductUpdate(ProductUpdateException ex) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(DuplicateProductNameException.class)
+    public ResponseEntity<String> handleDuplicateProductName(DuplicateProductNameException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(ProductDeleteException.class)
+    public ResponseEntity<String> handleProductDelete(ProductDeleteException ex) {
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(ex.getMessage());
+    }
 }

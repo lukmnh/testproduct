@@ -1,5 +1,6 @@
 package com.example.demo.repository;
 
+import com.example.demo.dto.CreateProductRequest;
 import com.example.demo.entity.Product;
 import com.example.demo.util.ColumnMapper;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,6 @@ public class ProductRepository {
     private final JdbcTemplate jdbcTemplate;
 
     public Product save(Product product) {
-
         String sql = "INSERT INTO products(name, price) VALUES (?, ?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -64,6 +64,24 @@ public class ProductRepository {
         return jdbcTemplate.query(
                 sql,
                 ColumnMapper.productRowMapper);
+    }
+
+    public boolean update(long id,CreateProductRequest data){
+        String sql = "UPDATE products SET name = ?, price = ? where id = ?";
+
+        return jdbcTemplate.update(sql, data.getName(), data.getPrice(), id) > 0;
+    }
+
+    public boolean delete(long id){
+        String sql = "DELETE from products where id = ?";
+
+        return jdbcTemplate.update(sql, id) > 0;
+    }
+
+    public boolean existsByName(String name){
+        String sql = "SELECT CASE WHEN EXISTS (SELECT 1 FROM products WHERE name = ?) THEN 1 ELSE 0 END";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, name);
+        return count != null && count == 1;
     }
 
 }
